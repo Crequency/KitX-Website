@@ -26,7 +26,7 @@ class _HomePageState extends State<HomePage> {
               clipBehavior: Clip.antiAliasWithSaveLayer,
               child: Container(
                 margin: EdgeInsets.all(30),
-                child: getDownloadList(context),
+                child: DownloadList(),
               ),
             ),
           ),

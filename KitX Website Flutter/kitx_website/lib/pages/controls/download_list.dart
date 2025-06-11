@@ -21,7 +21,7 @@ void downloadFile(String url) {
   Future.delayed(
     Duration.zero,
     () {
-      web.window.open(url, 'Download');
+      web.window.open(url, '_blank', 'Download');
     },
   );
 }
@@ -87,344 +87,373 @@ void showItemsDialog(BuildContext context, List<Widget> items) {
 
 var backToHome = () {};
 
-Widget getDownloadList(BuildContext context) {
-  var runtimes = ['dotnet 8'];
+class DownloadList extends StatelessWidget {
+  const DownloadList({Key? key}) : super(key: key);
 
-  const tilesPadding = 15.0;
+  @override
+  Widget build(BuildContext context) {
+    var runtimes = ['dotnet 8'];
 
-  const heroIconSize = 168.0;
+    const tilesPadding = 15.0;
 
-  const hideIconColor = true;
+    const heroIconSize = 168.0;
 
-  const downloadItemTileBottomPadding = 6.5;
+    const hideIconColor = true;
 
-  var pageController = PageController();
+    const downloadItemTileBottomPadding = 6.5;
 
-  var index = 0.obs;
+    var pageController = PageController();
 
-  var navigateTo = (int x) {
-    if (x != 0) index.value = x;
+    var index = 0.obs;
 
-    pageController.animateToPage(
-      x > 0 ? 1 : 0,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOutCubic,
+    var navigateTo = (int x) {
+      if (x != 0) index.value = x;
+
+      pageController.animateToPage(
+        x > 0 ? 1 : 0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOutCubic,
+      );
+    };
+
+    backToHome = () => navigateTo(0);
+
+    var sourceSwitcher = Padding(
+      padding: EdgeInsets.only(top: tilesPadding),
+      child: Center(
+        child: Wrap(
+          spacing: 20,
+          runSpacing: 20,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text('Download_SelectDownloadSource'.tr),
+            Container(
+              width: 200,
+              child: Obx(
+                () => DropdownButtonFormField<String>(
+                  value: downloadSource.value,
+                  decoration: InputDecoration(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.primary.withAlpha(127),
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      borderSide: BorderSide(
+                        color: Theme.of(context).colorScheme.primary,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                  icon: const Icon(Icons.arrow_drop_down),
+                  iconSize: 24,
+                  elevation: 16,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                  onChanged: (String? newValue) {
+                    if (newValue != null) {
+                      downloadSource.value = newValue;
+                    }
+                  },
+                  items: [
+                    DropdownMenuItem(
+                      value: 'GitHub',
+                      child: Row(
+                        children: [
+                          const Icon(CommunityMaterialIcons.github),
+                          const SizedBox(width: 8),
+                          Text('GitHub'),
+                        ],
+                      ),
+                    ),
+                    DropdownMenuItem(
+                      value: 'Crequency',
+                      child: Row(
+                        children: [
+                          const Icon(CommunityMaterialIcons.web),
+                          const SizedBox(width: 8),
+                          Text('Crequency'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
-  };
 
-  backToHome = () => navigateTo(0);
+    var recommendedChip = Chip(
+      avatar: const Icon(Icons.recommend_rounded),
+      label: Text('Public_Recommended'.tr),
+    );
 
-  var downloadSourceController = TextEditingController();
-
-  downloadSourceController.addListener(() {
-    var text = downloadSourceController.text;
-    var available = ['GitHub', 'Crequency'];
-    var valid = false;
-
-    for (var element in available) {
-      if (element.startsWith(text)) {
-        valid = true;
-        downloadSourceController.text = element;
-        continue;
-      }
-    }
-
-    if (valid == false) {
-      downloadSourceController.text = 'GitHub';
-    }
-  });
-
-  var sourceSwitcher = Padding(
-    padding: EdgeInsets.only(top: tilesPadding),
-    child: Center(
-      child: Wrap(
-        spacing: 20,
-        runSpacing: 20,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text('Download_SelectDownloadSource'.tr),
-          Obx(
-            () => DropdownMenu(
-              initialSelection: downloadSource.value,
-              leadingIcon: const Icon(Icons.cloud_download_rounded),
-              controller: downloadSourceController,
-              enableFilter: false,
-              enableSearch: false,
-              onSelected: (value) => downloadSource.value = value!,
-              dropdownMenuEntries: [
-                DropdownMenuEntry(value: 'GitHub', label: 'GitHub'),
-                DropdownMenuEntry(value: 'Crequency', label: 'Crequency'),
+    return PageView(
+      controller: pageController,
+      physics: const NeverScrollableScrollPhysics(),
+      scrollDirection: Axis.horizontal,
+      children: [
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            InkWell(
+              borderRadius: BorderRadius.all(Radius.elliptical(15, 15)),
+              splashColor: context.iconColor?.withValues(alpha: 0.3),
+              onTap: () {},
+              child: const Image(
+                width: heroIconSize,
+                height: heroIconSize,
+                alignment: Alignment.center,
+                image: const AssetImage('assets/KitX-Icon-192x-margin-2x.png'),
+                fit: BoxFit.fitWidth,
+              ),
+            ),
+            const Column(
+              children: [
+                const Text('KitX', style: const TextStyle(fontSize: 46)),
+                const Text('v3.23.04'),
               ],
             ),
-          ),
-        ],
-      ),
-    ),
-  );
-
-  var recommendedChip = Chip(
-    avatar: const Icon(Icons.recommend_rounded),
-    label: Text('Public_Recommended'.tr),
-  );
-
-  return PageView(
-    controller: pageController,
-    physics: const NeverScrollableScrollPhysics(),
-    scrollDirection: Axis.horizontal,
-    children: [
-      Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          InkWell(
-            borderRadius: BorderRadius.all(Radius.elliptical(15, 15)),
-            splashColor: context.iconColor?.withValues(alpha: 0.3),
-            onTap: () {},
-            child: const Image(
-              width: heroIconSize,
-              height: heroIconSize,
-              alignment: Alignment.center,
-              image: const AssetImage('assets/KitX-Icon-192x-margin-2x.png'),
-              fit: BoxFit.fitWidth,
-            ),
-          ),
-          const Column(
-            children: [
-              const Text('KitX', style: const TextStyle(fontSize: 46)),
-              const Text('v3.23.04'),
-            ],
-          ),
-          const SizedBox(height: 15),
-          const Divider(),
-          const SizedBox(height: 15),
-          Expanded(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                StandardPlatformItem(
-                  title: 'Windows',
-                  subTitle: ('Download_Supported'.trParams({'content': 'Windows 10/11'}), null),
-                  // ignore: dead_code
-                  leading: const Icon(CommunityMaterialIcons.microsoft_windows, color: hideIconColor ? null : Colors.blue),
-                  onTap: () => navigateTo(1),
-                ),
-                const SizedBox(height: tilesPadding),
-                StandardPlatformItem(
-                  title: 'GNU/Linux',
-                  subTitle: ('Download_Tested'.trParams({'content': 'Ubuntu 20.04+, Deepin ...'}), null),
-                  // ignore: dead_code
-                  leading: const Icon(CommunityMaterialIcons.linux, color: hideIconColor ? null : Colors.amberAccent),
-                  onTap: () => navigateTo(2),
-                ),
-                const SizedBox(height: tilesPadding),
-                StandardPlatformItem(
-                  title: 'MacOS',
-                  subTitle: ('Download_Tested'.trParams({'content': 'MacOS Monterey'}), null),
-                  // ignore: dead_code
-                  leading: const Icon(CommunityMaterialIcons.apple, color: hideIconColor ? null : Colors.white70),
-                  onTap: () => navigateTo(3),
-                ),
-                const SizedBox(height: tilesPadding),
-                StandardPlatformItem(
-                  title: 'Android',
-                  subTitle: (
-                    'Download_Supported'.trParams({
-                      'content': 'Android 5.0+',
-                    }),
-                    null
+            const SizedBox(height: 15),
+            const Divider(),
+            const SizedBox(height: 15),
+            Expanded(
+              child: ListView(
+                shrinkWrap: true,
+                children: [
+                  StandardPlatformItem(
+                    title: 'Windows',
+                    subTitle: ('Download_Supported'.trParams({'content': 'Windows 10/11'}), null),
+                    // ignore: dead_code
+                    leading: const Icon(CommunityMaterialIcons.microsoft_windows, color: hideIconColor ? null : Colors.blue),
+                    onTap: () => navigateTo(1),
                   ),
-                  // ignore: dead_code
-                  leading: const Icon(CommunityMaterialIcons.android, color: hideIconColor ? null : Colors.greenAccent),
-                  onTap: () => navigateTo(4),
-                ),
-                const SizedBox(height: tilesPadding),
-                StandardPlatformItem(
-                  enabled: false,
-                  title: 'iOS',
-                  subTitle: ('Download_NoTest'.tr, null),
-                  leading: const Icon(CommunityMaterialIcons.apple_ios),
-                  onTap: () {},
-                ),
-                const SizedBox(height: tilesPadding),
-                Padding(
-                  padding: EdgeInsets.only(right: 20),
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: IconButton.outlined(
-                      icon: const Icon(Icons.more_horiz_rounded),
-                      onPressed: () {
-                        showItemsDialog(
-                          context,
-                          [
-                            ListTileItem(
-                              title: 'Download_ElderVersions'.tr,
-                              subTitle: ('Download_LookingForElderVersions'.tr, null),
-                              leading: const Icon(CommunityMaterialIcons.view_list),
-                              trailing: const Icon(CommunityMaterialIcons.open_in_new),
-                              onTap: () {
-                                Get.back();
-                                openLink('GitHubRepo_KitX_Releases');
-                              },
-                            ),
-                            const SizedBox(height: tilesPadding),
-                            ListTileItem(
-                              title: 'View_AboutPage'.tr,
-                              subTitle: ('View_AboutPage_Tip'.tr, null),
-                              leading: const Icon(Icons.info),
-                              trailing: const Icon(CommunityMaterialIcons.open_in_new),
-                              onTap: () {
-                                var appName = ''.obs;
-                                var packageName = ''.obs;
-                                var version = ''.obs;
-                                var buildNumber = ''.obs;
+                  const SizedBox(height: tilesPadding),
+                  StandardPlatformItem(
+                    title: 'GNU/Linux',
+                    subTitle: ('Download_Tested'.trParams({'content': 'Ubuntu 20.04+, Deepin ...'}), null),
+                    // ignore: dead_code
+                    leading: const Icon(CommunityMaterialIcons.linux, color: hideIconColor ? null : Colors.amberAccent),
+                    onTap: () => navigateTo(2),
+                  ),
+                  const SizedBox(height: tilesPadding),
+                  StandardPlatformItem(
+                    title: 'MacOS',
+                    subTitle: ('Download_Tested'.trParams({'content': 'MacOS Monterey'}), null),
+                    // ignore: dead_code
+                    leading: const Icon(CommunityMaterialIcons.apple, color: hideIconColor ? null : Colors.white70),
+                    onTap: () => navigateTo(3),
+                  ),
+                  const SizedBox(height: tilesPadding),
+                  StandardPlatformItem(
+                    title: 'Android',
+                    subTitle: (
+                      'Download_Supported'.trParams({
+                        'content': 'Android 5.0+',
+                      }),
+                      null
+                    ),
+                    // ignore: dead_code
+                    leading: const Icon(CommunityMaterialIcons.android, color: hideIconColor ? null : Colors.greenAccent),
+                    onTap: () => navigateTo(4),
+                  ),
+                  const SizedBox(height: tilesPadding),
+                  StandardPlatformItem(
+                    enabled: false,
+                    title: 'iOS',
+                    subTitle: ('Download_NoTest'.tr, null),
+                    leading: const Icon(CommunityMaterialIcons.apple_ios),
+                    onTap: () {},
+                  ),
+                  const SizedBox(height: tilesPadding),
+                  Padding(
+                    padding: EdgeInsets.only(right: 20),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: IconButton.outlined(
+                        icon: const Icon(Icons.more_horiz_rounded),
+                        onPressed: () {
+                          showItemsDialog(
+                            context,
+                            [
+                              ListTileItem(
+                                title: 'Download_ElderVersions'.tr,
+                                subTitle: ('Download_LookingForElderVersions'.tr, null),
+                                leading: const Icon(CommunityMaterialIcons.view_list),
+                                trailing: const Icon(CommunityMaterialIcons.open_in_new),
+                                onTap: () {
+                                  Get.back();
+                                  openLink('GitHubRepo_KitX_Releases');
+                                },
+                              ),
+                              const SizedBox(height: tilesPadding),
+                              ListTileItem(
+                                title: 'View_AboutPage'.tr,
+                                subTitle: ('View_AboutPage_Tip'.tr, null),
+                                leading: const Icon(Icons.info),
+                                trailing: const Icon(CommunityMaterialIcons.open_in_new),
+                                onTap: () {
+                                  var appName = ''.obs;
+                                  var packageName = ''.obs;
+                                  var version = ''.obs;
+                                  var buildNumber = ''.obs;
 
-                                Future.sync(() async {
-                                  var packageInfo = await PackageInfo.fromPlatform();
+                                  Future.sync(() async {
+                                    var packageInfo = await PackageInfo.fromPlatform();
 
-                                  appName.value = packageInfo.appName;
-                                  packageName.value = packageInfo.packageName;
-                                  version.value = packageInfo.version;
-                                  buildNumber.value = packageInfo.buildNumber;
-                                });
+                                    appName.value = packageInfo.appName;
+                                    packageName.value = packageInfo.packageName;
+                                    version.value = packageInfo.version;
+                                    buildNumber.value = packageInfo.buildNumber;
+                                  });
 
-                                var content = Center(
-                                  child: Container(
-                                    width: 500,
-                                    margin: EdgeInsets.all(30),
-                                    child: Card(
-                                      clipBehavior: Clip.antiAliasWithSaveLayer,
-                                      child: Container(
-                                        margin: EdgeInsets.all(30),
-                                        child: Column(
-                                          children: [
-                                            Text(
-                                              'About',
-                                              style: TextStyle(
-                                                fontSize: 20,
-                                                fontWeight: FontWeight.bold,
+                                  var content = Center(
+                                    child: Container(
+                                      width: 500,
+                                      margin: EdgeInsets.all(30),
+                                      child: Card(
+                                        clipBehavior: Clip.antiAliasWithSaveLayer,
+                                        child: Container(
+                                          margin: EdgeInsets.all(30),
+                                          child: Column(
+                                            children: [
+                                              Text(
+                                                'About',
+                                                style: TextStyle(
+                                                  fontSize: 20,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                               ),
-                                            ),
-                                            SizedBox(height: 20),
-                                            Obx(
-                                              () => Text(
-                                                'App Name: ${appName.value}',
+                                              SizedBox(height: 20),
+                                              Obx(
+                                                () => Text(
+                                                  'App Name: ${appName.value}',
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                              ),
+                                              Obx(
+                                                () => Text(
+                                                  'Package Name: ${packageName.value}',
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                              ),
+                                              Obx(
+                                                () => Text(
+                                                  'Version: ${version.value}',
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                              ),
+                                              Obx(
+                                                () => Text(
+                                                  'Build Number: ${buildNumber.value}',
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                  ),
+                                                ),
+                                              ),
+                                              Text(
+                                                'Build timestamp: $lastAppBuildTimestamp',
                                                 style: TextStyle(
                                                   fontSize: 16,
                                                 ),
                                               ),
-                                            ),
-                                            Obx(
-                                              () => Text(
-                                                'Package Name: ${packageName.value}',
-                                                style: TextStyle(
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                            ),
-                                            Obx(
-                                              () => Text(
-                                                'Version: ${version.value}',
-                                                style: TextStyle(
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                            ),
-                                            Obx(
-                                              () => Text(
-                                                'Build Number: ${buildNumber.value}',
-                                                style: TextStyle(
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                            ),
-                                            Text(
-                                              'Build timestamp: $lastAppBuildTimestamp',
-                                              style: TextStyle(
-                                                fontSize: 16,
-                                              ),
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                );
+                                  );
 
-                                Get.back();
-                                Get.to(
-                                  () => Scaffold(
-                                    appBar: AppBar(
-                                      title: Text('About_Page'.tr),
+                                  Get.back();
+                                  Get.to(
+                                    () => Scaffold(
+                                      appBar: AppBar(
+                                        title: Text('About_Page'.tr),
+                                      ),
+                                      body: content,
                                     ),
-                                    body: content,
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        );
-                      },
+                                  );
+                                },
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                     ),
                   ),
-                ),
-                // sourceSwitcher,
-              ],
+                  // sourceSwitcher,
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
-      Obx(
-        () {
-          switch (index.value) {
-            case 1:
-              return getWindowsPage(
-                context,
-                const SizedBox(height: tilesPadding),
-                const SizedBox(height: downloadItemTileBottomPadding),
-                recommendedChip,
-                sourceSwitcher,
-                runtimes,
-              );
-            case 2:
-              return getLinuxPage(
-                context,
-                const SizedBox(height: tilesPadding),
-                const SizedBox(height: downloadItemTileBottomPadding),
-                recommendedChip,
-                sourceSwitcher,
-                runtimes,
-              );
-            case 3:
-              return getMacOsPage(
-                context,
-                const SizedBox(height: tilesPadding),
-                const SizedBox(height: downloadItemTileBottomPadding),
-                recommendedChip,
-                sourceSwitcher,
-                runtimes,
-              );
-            case 4:
-              return getAndroidPage(
-                context,
-                const SizedBox(height: tilesPadding),
-                const SizedBox(height: downloadItemTileBottomPadding),
-                recommendedChip,
-                sourceSwitcher,
-                runtimes,
-              );
-            case 5:
-              return getIosPage(
-                context,
-                const SizedBox(height: tilesPadding),
-                const SizedBox(height: downloadItemTileBottomPadding),
-                recommendedChip,
-                sourceSwitcher,
-                runtimes,
-              );
-          }
+          ],
+        ),
+        Obx(
+          () {
+            switch (index.value) {
+              case 1:
+                return getWindowsPage(
+                  context,
+                  const SizedBox(height: tilesPadding),
+                  const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip,
+                  sourceSwitcher,
+                  runtimes,
+                );
+              case 2:
+                return getLinuxPage(
+                  context,
+                  const SizedBox(height: tilesPadding),
+                  const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip,
+                  sourceSwitcher,
+                  runtimes,
+                );
+              case 3:
+                return getMacOsPage(
+                  context,
+                  const SizedBox(height: tilesPadding),
+                  const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip,
+                  sourceSwitcher,
+                  runtimes,
+                );
+              case 4:
+                return getAndroidPage(
+                  context,
+                  const SizedBox(height: tilesPadding),
+                  const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip,
+                  sourceSwitcher,
+                  runtimes,
+                );
+              case 5:
+                return getIosPage(
+                  context,
+                  const SizedBox(height: tilesPadding),
+                  const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip,
+                  sourceSwitcher,
+                  runtimes,
+                );
+            }
 
-          return DownloadItemsBlock(children: []);
-        },
-      ),
-    ],
-  );
+            return DownloadItemsBlock(children: []);
+          },
+        ),
+      ],
+    );
+  }
 }
