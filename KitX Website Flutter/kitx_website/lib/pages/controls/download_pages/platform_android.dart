@@ -1,10 +1,10 @@
 ﻿import 'package:community_material_icon/community_material_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:kitx_website/pages/controls/controls_helper.dart';
 import 'package:kitx_website/pages/controls/download_items_block.dart';
 import 'package:kitx_website/pages/controls/download_list.dart';
 import 'package:kitx_website/pages/controls/download_pages/download_controls/download_version_chip.dart';
+import 'package:kitx_website/pages/controls/standard_download_item.dart';
 import 'package:kitx_website/pages/controls/targeted_icon_buttons/fdroid_icon_button.dart';
 import 'package:kitx_website/utils/open_link.dart';
 
@@ -38,7 +38,7 @@ Widget getAndroidPage(
       tilesPadder,
       DownloadVersionChip(label: 'Download_AppStore'.tr),
       tilesPadder,
-      standardDownloadItem(
+      StandardDownloadItem(
         title: 'Get-on-F-Droid'.tr,
         subTitle: (
           null,
@@ -67,7 +67,7 @@ Widget getAndroidPage(
       tilesPadder,
       DownloadVersionChip(label: 'Download_Portable'.tr),
       tilesPadder,
-      standardDownloadItem(
+      StandardDownloadItem(
         title: 'Download_ApplyTo'.trParams({
           'content': 'Android (${'MultiArchSupport'.tr})',
         }),
@@ -90,7 +90,7 @@ Widget getAndroidPage(
         onTap: () => beginDownload(context, 'kitx-mobile-release.apk'),
       ),
       tilesPadder,
-      standardDownloadItem(
+      StandardDownloadItem(
         title: 'Download_ApplyTo'.trParams({
           'content': 'Android ${'CPU_ARM64'.tr}',
         }),
@@ -116,7 +116,7 @@ Widget getAndroidPage(
         onTap: () => beginDownload(context, 'kitx-mobile-arm64-v8a-release.apk'),
       ),
       tilesPadder,
-      standardDownloadItem(
+      StandardDownloadItem(
         title: 'Download_ApplyTo'.trParams({
           'content': 'Android ${'CPU_ARM'.tr}',
         }),
@@ -142,7 +142,7 @@ Widget getAndroidPage(
         onTap: () => beginDownload(context, 'kitx-mobile-armeabi-v7a-release.apk'),
       ),
       tilesPadder,
-      standardDownloadItem(
+      StandardDownloadItem(
         title: 'Download_ApplyTo'.trParams({
           'content': 'Android ${'CPU_x86_64'.tr}',
         }),

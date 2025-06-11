@@ -1,10 +1,12 @@
 ﻿import 'package:community_material_icon/community_material_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:kitx_website/pages/controls/controls_helper.dart';
 import 'package:kitx_website/pages/controls/download_items_block.dart';
 import 'package:kitx_website/pages/controls/download_list.dart';
 import 'package:kitx_website/pages/controls/download_pages/download_controls/download_version_chip.dart';
+import 'package:kitx_website/pages/controls/list_tile_item.dart';
+import 'package:kitx_website/pages/controls/standard_download_item.dart';
+import 'package:kitx_website/pages/controls/styles/tile_radius.dart';
 
 Widget getMacOsPage(
   BuildContext context,
@@ -36,11 +38,11 @@ Widget getMacOsPage(
       tilesPadder,
       DownloadVersionChip(label: 'Download_Installer'.tr),
       tilesPadder,
-      listTileItem(
+      ListTileItem(
         enabled: true,
         title: 'To be continued ...',
         subTitle: (null, null),
-        shape: tileRadius,
+        shape: tileRadiusListTile,
         leading: null,
         trailing: const Icon(Icons.schedule),
         onTap: () {},
@@ -48,7 +50,7 @@ Widget getMacOsPage(
       tilesPadder,
       DownloadVersionChip(label: 'Download_Portable'.tr),
       tilesPadder,
-      standardDownloadItem(
+      StandardDownloadItem(
         title: 'Download_ApplyTo'.trParams({
           'content': 'MacOS ${'Bits_64'.tr} (${'CPU_Apple'.tr})',
         }),
@@ -75,7 +77,7 @@ Widget getMacOsPage(
         onTap: () => beginDownload(context, 'osx-arm64-single.pubxml'),
       ),
       tilesPadder,
-      standardDownloadItem(
+      StandardDownloadItem(
         title: 'Download_ApplyTo'.trParams({
           'content': 'MacOS ${'Bits_64'.tr} (${'CPU_Intel'.tr})',
         }),

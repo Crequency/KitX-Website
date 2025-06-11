@@ -2,13 +2,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:kitx_website/common/build/app_build_timestamp.g.dart';
-import 'package:kitx_website/pages/controls/controls_helper.dart';
 import 'package:kitx_website/pages/controls/download_items_block.dart';
 import 'package:kitx_website/pages/controls/download_pages/platform_android.dart';
 import 'package:kitx_website/pages/controls/download_pages/platform_ios.dart';
 import 'package:kitx_website/pages/controls/download_pages/platform_linux.dart';
 import 'package:kitx_website/pages/controls/download_pages/platform_macos.dart';
 import 'package:kitx_website/pages/controls/download_pages/platform_windows.dart';
+import 'package:kitx_website/pages/controls/list_tile_item.dart';
+import 'package:kitx_website/pages/controls/standard_platform_item.dart';
 import 'package:kitx_website/utils/global.dart';
 import 'package:kitx_website/utils/open_link.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -199,7 +200,7 @@ Widget getDownloadList(BuildContext context) {
             child: ListView(
               shrinkWrap: true,
               children: [
-                standardPlatformItem(
+                StandardPlatformItem(
                   title: 'Windows',
                   subTitle: ('Download_Supported'.trParams({'content': 'Windows 10/11'}), null),
                   // ignore: dead_code
@@ -207,7 +208,7 @@ Widget getDownloadList(BuildContext context) {
                   onTap: () => navigateTo(1),
                 ),
                 const SizedBox(height: tilesPadding),
-                standardPlatformItem(
+                StandardPlatformItem(
                   title: 'GNU/Linux',
                   subTitle: ('Download_Tested'.trParams({'content': 'Ubuntu 20.04+, Deepin ...'}), null),
                   // ignore: dead_code
@@ -215,7 +216,7 @@ Widget getDownloadList(BuildContext context) {
                   onTap: () => navigateTo(2),
                 ),
                 const SizedBox(height: tilesPadding),
-                standardPlatformItem(
+                StandardPlatformItem(
                   title: 'MacOS',
                   subTitle: ('Download_Tested'.trParams({'content': 'MacOS Monterey'}), null),
                   // ignore: dead_code
@@ -223,7 +224,7 @@ Widget getDownloadList(BuildContext context) {
                   onTap: () => navigateTo(3),
                 ),
                 const SizedBox(height: tilesPadding),
-                standardPlatformItem(
+                StandardPlatformItem(
                   title: 'Android',
                   subTitle: (
                     'Download_Supported'.trParams({
@@ -236,7 +237,7 @@ Widget getDownloadList(BuildContext context) {
                   onTap: () => navigateTo(4),
                 ),
                 const SizedBox(height: tilesPadding),
-                standardPlatformItem(
+                StandardPlatformItem(
                   enabled: false,
                   title: 'iOS',
                   subTitle: ('Download_NoTest'.tr, null),
@@ -254,7 +255,7 @@ Widget getDownloadList(BuildContext context) {
                         showItemsDialog(
                           context,
                           [
-                            listTileItem(
+                            ListTileItem(
                               title: 'Download_ElderVersions'.tr,
                               subTitle: ('Download_LookingForElderVersions'.tr, null),
                               leading: const Icon(CommunityMaterialIcons.view_list),
@@ -265,7 +266,7 @@ Widget getDownloadList(BuildContext context) {
                               },
                             ),
                             const SizedBox(height: tilesPadding),
-                            listTileItem(
+                            ListTileItem(
                               title: 'View_AboutPage'.tr,
                               subTitle: ('View_AboutPage_Tip'.tr, null),
                               leading: const Icon(Icons.info),
