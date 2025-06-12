@@ -118,6 +118,9 @@ class DownloadList extends StatelessWidget {
 
     backToHome = () => navigateTo(0);
 
+    var controller = TextEditingController(text: downloadSource.value);
+    controller.addListener(() => controller.text = downloadSource.value);
+    var sourceSwitcherBorderSide = BorderSide(color: Theme.of(context).colorScheme.primary, width: 2);
     var sourceSwitcher = Padding(
       padding: EdgeInsets.only(top: tilesPadding),
       child: Center(
@@ -127,62 +130,60 @@ class DownloadList extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text('Download_SelectDownloadSource'.tr),
-            Container(
-              width: 200,
-              child: Obx(
-                () => DropdownButtonFormField<String>(
-                  value: downloadSource.value,
-                  decoration: InputDecoration(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary.withAlpha(127),
-                      ),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
-                      borderSide: BorderSide(
-                        color: Theme.of(context).colorScheme.primary,
-                        width: 2,
-                      ),
+            Obx(
+              () => DropdownMenu<String>(
+                width: 200,
+                initialSelection: downloadSource.value,
+                controller: controller,
+                leadingIcon: switch (downloadSource.value) {
+                  "GitHub" => const Icon(CommunityMaterialIcons.github),
+                  "Crequency" => const Icon(CommunityMaterialIcons.web),
+                  _ => const Icon(CommunityMaterialIcons.web),
+                },
+                trailingIcon: const Icon(Icons.arrow_drop_down),
+                inputDecorationTheme: InputDecorationTheme(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(18),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(18),
+                    borderSide: BorderSide(
+                      color: Theme.of(context).colorScheme.primary.withAlpha(127),
                     ),
                   ),
-                  icon: const Icon(Icons.arrow_drop_down),
-                  iconSize: 24,
-                  elevation: 16,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                  onChanged: (String? newValue) {
-                    if (newValue != null) {
-                      downloadSource.value = newValue;
-                    }
-                  },
-                  items: [
-                    DropdownMenuItem(
-                      value: 'GitHub',
-                      child: Row(
-                        children: [
-                          const Icon(CommunityMaterialIcons.github),
-                          const SizedBox(width: 8),
-                          Text('GitHub'),
-                        ],
-                      ),
-                    ),
-                    DropdownMenuItem(
-                      value: 'Crequency',
-                      child: Row(
-                        children: [
-                          const Icon(CommunityMaterialIcons.web),
-                          const SizedBox(width: 8),
-                          Text('Crequency'),
-                        ],
-                      ),
-                    ),
-                  ],
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(18),
+                    borderSide: sourceSwitcherBorderSide,
+                  ),
                 ),
+                menuStyle: MenuStyle(
+                  elevation: WidgetStateProperty.all(16),
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      side: sourceSwitcherBorderSide,
+                    ),
+                  ),
+                  // minimumSize: WidgetStateProperty.all(Size(200, 200)),
+                  fixedSize: WidgetStateProperty.all(Size(200, 100)),
+                ),
+                textStyle: Theme.of(context).textTheme.bodyMedium,
+                onSelected: (String? newValue) => downloadSource.value = newValue != null ? newValue : downloadSource.value,
+                requestFocusOnTap: true,
+                alignmentOffset: Offset(0, 10),
+                dropdownMenuEntries: [
+                  DropdownMenuEntry<String>(
+                    value: 'GitHub',
+                    label: 'GitHub',
+                    leadingIcon: const Icon(CommunityMaterialIcons.github),
+                  ),
+                  DropdownMenuEntry<String>(
+                    value: 'Crequency',
+                    label: 'Crequency',
+                    leadingIcon: const Icon(CommunityMaterialIcons.web),
+                  ),
+                ],
               ),
             ),
           ],
@@ -394,7 +395,6 @@ class DownloadList extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // sourceSwitcher,
                 ],
               ),
             ),
@@ -404,49 +404,44 @@ class DownloadList extends StatelessWidget {
           () {
             switch (index.value) {
               case 1:
-                return getWindowsPage(
-                  context,
-                  const SizedBox(height: tilesPadding),
-                  const SizedBox(height: downloadItemTileBottomPadding),
-                  recommendedChip,
-                  sourceSwitcher,
-                  runtimes,
+                return WindowsPage(
+                  tilesPadder: const SizedBox(height: tilesPadding),
+                  downloadItemTilesPadder: const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip: recommendedChip,
+                  sourceSwitcher: sourceSwitcher,
+                  runtimes: runtimes,
                 );
               case 2:
-                return getLinuxPage(
-                  context,
-                  const SizedBox(height: tilesPadding),
-                  const SizedBox(height: downloadItemTileBottomPadding),
-                  recommendedChip,
-                  sourceSwitcher,
-                  runtimes,
+                return LinuxPage(
+                  tilesPadder: const SizedBox(height: tilesPadding),
+                  downloadItemTilesPadder: const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip: recommendedChip,
+                  sourceSwitcher: sourceSwitcher,
+                  runtimes: runtimes,
                 );
               case 3:
-                return getMacOsPage(
-                  context,
-                  const SizedBox(height: tilesPadding),
-                  const SizedBox(height: downloadItemTileBottomPadding),
-                  recommendedChip,
-                  sourceSwitcher,
-                  runtimes,
+                return MacOsPage(
+                  tilesPadder: const SizedBox(height: tilesPadding),
+                  downloadItemTilesPadder: const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip: recommendedChip,
+                  sourceSwitcher: sourceSwitcher,
+                  runtimes: runtimes,
                 );
               case 4:
-                return getAndroidPage(
-                  context,
-                  const SizedBox(height: tilesPadding),
-                  const SizedBox(height: downloadItemTileBottomPadding),
-                  recommendedChip,
-                  sourceSwitcher,
-                  runtimes,
+                return AndroidPage(
+                  tilesPadder: const SizedBox(height: tilesPadding),
+                  downloadItemTilesPadder: const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip: recommendedChip,
+                  sourceSwitcher: sourceSwitcher,
+                  runtimes: runtimes,
                 );
               case 5:
-                return getIosPage(
-                  context,
-                  const SizedBox(height: tilesPadding),
-                  const SizedBox(height: downloadItemTileBottomPadding),
-                  recommendedChip,
-                  sourceSwitcher,
-                  runtimes,
+                return IosPage(
+                  tilesPadder: const SizedBox(height: tilesPadding),
+                  downloadItemTilesPadder: const SizedBox(height: downloadItemTileBottomPadding),
+                  recommendedChip: recommendedChip,
+                  sourceSwitcher: sourceSwitcher,
+                  runtimes: runtimes,
                 );
             }
 
