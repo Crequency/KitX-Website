@@ -1,4 +1,5 @@
 ﻿import 'package:flutter/material.dart';
+import 'package:kitx_website/pages/controls/general/sized_loading.dart';
 
 class FdroidIconButton extends StatelessWidget {
   final double size;
@@ -10,14 +11,20 @@ class FdroidIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var loading = SizedLoading(size: size);
+
     var image = Padding(
       padding: EdgeInsets.all(2),
-      child: Image(
+      child: Image.asset(
+        'assets/ThirdParty/fdroid-logo.png',
         width: size,
         height: size,
         alignment: Alignment.center,
-        image: const AssetImage('assets/ThirdParty/fdroid-logo.png'),
         fit: BoxFit.fitWidth,
+        // Show a loading indicator while the image is loading
+        frameBuilder: (BuildContext context, Widget child, int? frame, bool wasSynchronouslyLoaded) {
+          return wasSynchronouslyLoaded || frame != null ? child : loading;
+        },
       ),
     );
 
