@@ -1,24 +1,18 @@
-﻿.center {
-    margin: auto;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    position: absolute;
+﻿.card {
+    background: #201b3d;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(40, 39, 40, 0.1);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    transition: all 0.5s ease-in-out;
 }
 
-#loading_animator {
-    margin: auto;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    position: absolute;
-}
-
-#loading_tip {
+.center {
     position: absolute;
     left: 50%;
-    top: 60%;
-    transform: translate(-50%, -50%)
+    top: 50%;
+    transform: translate(-50%, -50%);
 }

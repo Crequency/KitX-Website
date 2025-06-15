@@ -21,6 +21,9 @@
     <meta content="IE=Edge" http-equiv="X-UA-Compatible">
     <meta name="description" content="Website for KitX Project.">
 
+    <!-- Capability -->
+    <meta name="mobile-web-app-capable" content="yes">
+
     <!-- iOS meta tags & icons -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -37,20 +40,21 @@
     <link rel="stylesheet" href="styles/style.min.css">
     <link rel="stylesheet" href="styles/loaders.min.css">
 
-    <script src="scripts/console.min.js" defer></script>
     <script src="scripts/script.min.js" defer></script>
-    <script src="scripts/wasm/utils-min.js" defer></script>
 </head>
 
-<body style="background-color: #3d0c81;" onclick="changeLoadingAnimation()">
+<body style="background-color: #3d0c81;">
     <script src="flutter_bootstrap.js" async></script>
 
-    <div id="loading_animator" data-loader="circle-side"></div>
-
-    <div id="loading_tip">
-        <h1 style="color: white;">
-            Loading
-        </h1>
+    <div id="loading_screen" class="card center">
+        <div></div>
+        <div id="loading_animator" data-loader="circle-side"></div>
+        <div id="loading_tip">
+            <h1 style="color: white;">
+                Loading ...
+            </h1>
+        </div>
+        <div></div>
     </div>
 </body>
 
